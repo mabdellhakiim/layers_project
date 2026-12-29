@@ -1,0 +1,48 @@
+version: 2
+models:
+  - name: fact_trips
+    columns:
+      - name: trip_id
+        data_tests: [not_null, unique]
+      - name: payment_type_id
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [0, 1, 2, 3, 4, 5, 6]
+                quote: false
+      - name: pickup_location_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_zone')
+                field: location_id
+      - name: dropoff_location_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_zone')
+                field: location_id
+      - name: pickup_date
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_day
+  - name: dim_zone
+    columns:
+      - name: location_id
+        data_tests: [not_null, unique]
+  - name: dim_payment_type
+    columns:
+      - name: payment_type_id
+        data_tests: [not_null, unique]
+  - name: dim_date
+    columns:
+      - name: date_day
+        data_tests: [not_null, unique]
+  - name: rejected_trips
+    columns:
+      - name: reject_reason
+        data_tests: [not_null]      

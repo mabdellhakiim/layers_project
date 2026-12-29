@@ -1,0 +1,15 @@
+name: city_mobility
+version: "1.0.0"
+profile: city_mobility
+
+models:
+  city_mobility:
+    staging:
+      +schema: staging
+      +materialized: view
+    marts:
+      +schema: marts
+      +materialized: table
+    analytics:
+      +schema: analytics
+      +materialized: view

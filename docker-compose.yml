@@ -1,0 +1,44 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: taxi
+      POSTGRES_PASSWORD: taxi      # للتجربة المحلية بس
+      POSTGRES_DB: taxi
+    ports:
+      - "5433:5432"                # 5433 عشان لو عندك Postgres تاني على جهازك
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./sql/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U taxi -d taxi"]
+      interval: 5s
+      retries: 20
+
+  airflow:
+    build: ./airflow
+    command: standalone
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://taxi:taxi@postgres:5432/airflow
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+      AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_ALL_ADMINS: "True"   # للتجربة المحلية بس
+      AIRFLOW__API_AUTH__JWT_SECRET: local-demo-secret-change-me-0123456789-abcdefghij
+      PYTHONPATH: /opt/airflow
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DBT_TARGET_PATH: /tmp/dbt_target
+      DBT_LOG_PATH: /tmp/dbt_logs
+    ports:
+      - "8082:8080" 
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./ingestion:/opt/airflow/ingestion
+      - ./dbt:/opt/airflow/dbt
+      - ./data:/opt/airflow/data
+
+volumes:
+  pgdata:
