@@ -1,15 +1,21 @@
 version: 2
 models:
   - name: fact_trips
+    description: One row per valid trip.
     columns:
       - name: trip_id
         data_tests: [not_null, unique]
       - name: payment_type_id
         data_tests:
+          - not_null
           - accepted_values:
               arguments:
                 values: [0, 1, 2, 3, 4, 5, 6]
                 quote: false
+          - relationships:
+              arguments:
+                to: ref('dim_payment_type')
+                field: payment_type_id
       - name: pickup_location_id
         data_tests:
           - not_null
@@ -26,23 +32,28 @@ models:
                 field: location_id
       - name: pickup_date
         data_tests:
+          - not_null
           - relationships:
               arguments:
                 to: ref('dim_date')
                 field: date_day
   - name: dim_zone
+    description: TLC taxi zones.
     columns:
       - name: location_id
         data_tests: [not_null, unique]
   - name: dim_payment_type
+    description: Payment codes from the TLC data dictionary.
     columns:
       - name: payment_type_id
         data_tests: [not_null, unique]
   - name: dim_date
+    description: One row per calendar day.
     columns:
       - name: date_day
         data_tests: [not_null, unique]
   - name: rejected_trips
+    description: Rejected trips, each with a reason.
     columns:
       - name: reject_reason
-        data_tests: [not_null]      
+        data_tests: [not_null]

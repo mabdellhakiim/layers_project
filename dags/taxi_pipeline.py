@@ -14,10 +14,10 @@ DBT = "cd /opt/airflow/dbt && /opt/dbt/bin/dbt"
 
 @dag(
     dag_id="taxi_pipeline",
-    schedule=CronDataIntervalTimetable("0 0 1 * *", timezone="UTC"),  # كل أول شهر
+    schedule=CronDataIntervalTimetable("0 0 1 * *", timezone="UTC"), 
     start_date=pendulum.datetime(2024, 1, 1, tz="UTC"),
     catchup=False,
-    max_active_runs=1,          # run واحد بس في المرة
+    max_active_runs=1,         
     default_args={"retries": 2, "retry_delay": timedelta(minutes=2)},
     params={"month": Param("", type="string")},
 )
@@ -53,7 +53,7 @@ def taxi_pipeline():
         bash_command=DBT + " test --profiles-dir .",
         retries=0,
     )
-    
+
     dbt_docs = BashOperator(
         task_id="dbt_docs",
         bash_command=DBT + " docs generate --static --profiles-dir . --target-path /opt/airflow/dbt/target",

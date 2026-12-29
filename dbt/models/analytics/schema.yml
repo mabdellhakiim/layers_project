@@ -1,0 +1,14 @@
+version: 2
+models:
+  - name: revenue_by_pickup_zone
+    description: Total revenue per pickup zone.
+  - name: peak_hours_by_day
+    description: Trips per hour for each weekday, ranked.
+  - name: tip_pct_by_payment_type
+    description: Average tip as a percentage of fare. Cash tips are not recorded.
+  - name: avg_fare_per_mile
+    description: Total fare divided by total miles, per month.
+  - name: top_routes
+    description: Ten most frequent pickup and dropoff zone pairs.
+  - name: passenger_data_quality
+    description: Quality check on passenger count values.

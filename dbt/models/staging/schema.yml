@@ -1,0 +1,6 @@
+version: 2
+models:
+  - name: stg_trips_flagged
+    description: All raw trips with the first rule each one breaks (null means valid).
+  - name: stg_trips
+    description: Valid trips only.
