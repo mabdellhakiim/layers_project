@@ -90,3 +90,16 @@ Cash tips are not recorded by TLC, so the cash tip percentage is close to zero.
 - Tested with 2024 files; other years may use different column names.
 - A row that breaks several rules records only the first reason.
 - Local setup only (no login, simple passwords).
+
+## Fare prediction (extra)
+Live app: https://layersproject.streamlit.app
+
+LightGBM trained in Colab on a random sample of `marts.fact_trips` (January to March 2024).
+
+| Model | Test MAE | R2 |
+|---|---|---|
+| Linear (distance only) | 2.87$ | 0.897 |
+| Random Forest | 2.07$ | 0.934 |
+| LightGBM | 1.91$ | 0.941 |
+
+Test results use the actual trip distance. The app uses the typical distance per route, so its error is expected to be higher.
