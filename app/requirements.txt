@@ -1,0 +1,5 @@
+streamlit
+pandas
+joblib
+lightgbm==4.6.0
+scikit-learn==1.6.1
