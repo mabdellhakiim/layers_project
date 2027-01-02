@@ -102,4 +102,4 @@ LightGBM trained in Colab on a random sample of `marts.fact_trips` (January to M
 | Random Forest | 2.07$ | 0.934 |
 | LightGBM | 1.91$ | 0.941 |
 
-Test results use the actual trip distance. The app uses the typical distance per route, so its error is expected to be higher.
+Test results use the actual trip distance (MAE 1.91$). The app uses the typical distance per route, which gives an MAE of 2.80$ on known routes.
