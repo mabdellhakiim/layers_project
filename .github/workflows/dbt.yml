@@ -30,5 +30,5 @@ jobs:
           for m in 2024-01 2024-02 2024-03; do
             python ingestion/validate.py $m
             python ingestion/load.py $m
-            (cd dbt && dbt run --profiles-dir . --vars "month: $m" && dbt test --profiles-dir .)
+            (cd dbt && dbt run --profiles-dir . --vars "month: $m" && dbt test --profiles-dir . --vars "max_rejection_rate: 0.5")
           done

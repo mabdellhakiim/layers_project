@@ -28,10 +28,14 @@ def trip(start, minutes=15, distance=2.5):
 for m in (1, 2, 3):
     good = [trip(datetime(2024, m, d, 8)) for d in range(1, 21)]
     bad = [
-        trip(datetime(2024, m, 1, 9), minutes=-5),
-        trip(datetime(2024, m, 2, 9), distance=0.0),
-        trip(datetime(2023, 6, 1, 9)),
-        good[0],  # duplicate
+        trip(datetime(2024, m, 1, 9), minutes=-5),                  # bad_duration
+        trip(datetime(2024, m, 2, 9), distance=0.0),                # zero_distance
+        trip(datetime(2023, 6, 1, 9)),                              # wrong_month
+        good[0],                                                    # duplicate
+        {**trip(datetime(2024, m, 3, 10)), "total_amount": -15.5},  # negative_amount
+        {**trip(datetime(2024, m, 4, 10)), "tip_amount": -2.0},     # negative_fare_or_tip
+        trip(datetime(2024, m, 5, 10), distance=600.0),             # unrealistic_distance
+        trip(datetime(2024, m, 6, 10), minutes=1500),               # duration_over_24h
     ]
     pq.write_table(pa.Table.from_pylist(good + bad),
                    DATA / f"yellow_tripdata_2024-{m:02d}.parquet")

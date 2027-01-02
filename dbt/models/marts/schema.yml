@@ -56,4 +56,8 @@ models:
     description: Rejected trips, each with a reason.
     columns:
       - name: reject_reason
-        data_tests: [not_null]
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [bad_duration, zero_distance, negative_amount, wrong_month, duplicate, negative_fare_or_tip, unrealistic_distance, duration_over_24h]
